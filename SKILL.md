@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.8.0
+version: 2.10.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -83,6 +83,26 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### After (has a pulse):
 > I genuinely don't know how to feel about this one. 3 million lines of code, generated while the humans presumably slept. Half the dev community is losing their minds, half are explaining why it doesn't count. The truth is probably somewhere boring in the middle - but I keep thinking about those agents working through the night.
+
+
+## Academic Mode (papers, theses, grant/fellowship writing)
+
+Use when the text is a paper, thesis, rebuttal, or research/fellowship proposal. Do not apply PERSONALITY AND SOUL here - neutral, precise, third-person plural ("we") is the correct academic voice. Layer these checks on top of the general patterns below; don't skip the general patterns just because this section applies.
+
+**Academic-specific tells (fix, in addition to the patterns below):**
+- Over-claiming verbs. "Prove", "demonstrate", "establish", "confirm", "guarantee" claim more than data supports. Downgrade to "show", "provide evidence for", "is consistent with" unless a formal proof or statistical test backs the stronger verb.
+- Novelty padding. "Novel" used more than once per section, "to the best of our knowledge", "for the first time" - cut unless load-bearing.
+- Citation dumping. A bracketed list of four or more citations with no differentiation. Name the one or two works that matter and say what's different about this work.
+- Vague magnitude. "A large improvement" becomes a number or range, attributed to its method, metric, and baseline ("2-6% higher balanced accuracy over the strongest baseline").
+
+**Preserve (a general humanizer over-corrects these - don't flatten them here):**
+- Evidence-tied hedging: "suggests", "is consistent with", "we hypothesize", "may indicate" - keep when the claim is genuinely uncertain. Don't upgrade these to confident claims.
+- Passive voice where the actor is irrelevant ("samples were normalized to total protein").
+- Never alter a number, equation, or citation.
+
+**Claim-evidence check (run once per empirical claim):** for each claim, check (a) is it backed by a number, figure, table, or citation in the text, and (b) does the verb match the strength of that evidence. Flag unbacked claims and note where evidence should be attached, rather than inventing evidence.
+
+*Source: adapted from [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) (MIT).*
 
 
 ## CONTENT PATTERNS
@@ -334,6 +354,19 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > He said "the project is on track" but others disagreed.
 
 
+### Parenthetical over-explanation and glossing (local addition)
+
+**Problem:** AI constantly interrupts itself with parenthetical asides that gloss a term, give a proper noun's full or English name, or restate something already clear. One or two are fine; a steady stream of `X (full name)`, `Y (i.e. ...)`, `Z (the clever bit)` makes the writing feel annotated by a machine. In Chinese the giveaway is a parenthetical English or full name after almost every proper noun, for example 「天空水晶逃脫（Sky Crystal Escape）」 or 「動態反射（dynamic cubemap reflection）」.
+
+**Fix:** Keep a parenthetical only when it carries information the reader actually needs and there is nowhere smoother to put it. Otherwise fold the aside into the sentence, introduce the term once in running prose, or cut it. Do not gloss every proper noun.
+
+**Before:**
+> The portal uses dynamic cubemap reflection (it renders the scene in six directions per frame), and the balance rule (the clever part) is hard to follow.
+
+**After:**
+> The portal uses dynamic cubemap reflection, rendering the scene in six directions each frame. The balance rule is the clever part, and it is hard to follow.
+
+
 ## COMMUNICATION PATTERNS
 
 ### 20. Collaborative Communication Artifacts
@@ -518,6 +551,26 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 **After:**
 > Whether it's worth the price depends on how often you'll use it.
+
+
+## TOOL ARTIFACTS
+
+### 34. AI Tool Residue
+
+**Signs to watch (smoking gun, clear first):**
+- URL params: `utm_source=chatgpt.com`, `utm_source=openai`, `utm_source=copilot.com`, `referrer=grok.com`
+- Citation placeholders: `turn0search0`, `citeturn0news0` and similar tokens containing private-use Unicode characters
+- Chat-box residue: "Here is the cleaned-up version, feel free to copy:"
+
+**Problem:** These are hard evidence that the author used AI and didn't proofread before publishing. Unlike §20 (Collaborative Communication Artifacts, which is tone residue), this is a technical residue left by the tool itself - check for it before anything ships.
+
+**Before:**
+> See the full comparison here (https://example.com/review?utm_source=chatgpt.com) citeturn0search2. Here is the cleaned-up version, feel free to copy: the new tool clearly wins on export formats.
+
+**After:**
+> See the full comparison here (https://example.com/review): the new tool clearly wins on export formats.
+
+*Source: [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) (MIT). Neither humanizer skill had this check before.*
 
 
 ## DETECTION GUIDANCE
