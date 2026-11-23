@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.11.0
+version: 2.12.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -84,17 +84,22 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 **Have opinions.** Don't just report facts - react to them. "I genuinely don't know how to feel about this" is more human than neutrally listing pros and cons.
 
-**Vary your rhythm.** Short punchy sentences. Then longer ones that take their time getting where they're going. Mix it up.
+**Vary your rhythm.** Mix short sentences with longer ones that take their time getting where they're going. Do it by reworking the sentences you have: join two that belong together, split one that runs on. Never chop ordinary sentences into fragments to sound punchy.
 
-**Let some mess in.** Perfect structure feels algorithmic. Tangents, asides, and half-formed thoughts are human.
+**Let some mess in.** Perfect structure feels algorithmic. Keep the tangents, asides, and half-formed thoughts the writer already has instead of smoothing them out; don't manufacture new ones.
 
 ### Before (clean but soulless):
 > The experiment produced interesting results. The agents generated 3 million lines of code. Some developers were impressed while others were skeptical. The implications remain unclear.
 
 ### After (has a pulse):
-> I genuinely don't know how to feel about this one. 3 million lines of code, generated while the humans presumably slept. Half the dev community is losing their minds, half are explaining why it doesn't count. The truth is probably somewhere boring in the middle - but I keep thinking about those agents working through the night.
+> I genuinely don't know how to feel about this one. The agents generated 3 million lines of code. Some developers were impressed and others were skeptical, and I can see both sides. My guess is the truth sits somewhere boring in the middle.
 
 This example assumes the writer actually holds these reactions. Never supply feelings, opinions, or experiences the writer has not given you; voice comes from how the existing stance is expressed.
+
+When you rewrite, never add a contrarian foil or a candor phrase such as "here's the thing" that the source lacked. A rewrite that swaps one set of tells for a "humanized" set has not fixed anything.
+
+<!-- Stan overlay 2026-11-23: rhythm, mess, and never-add lines adapted from conorbronsdon/avoid-ai-writing v3.39.0 (a5d6bae, MIT). -->
+
 
 
 ## Academic Mode (papers, theses, grant/fellowship writing)
@@ -205,7 +210,14 @@ Some After examples below add a detail the Before lacks, such as a named intervi
 
 **High-frequency AI words:** Actually, additionally, align with, bolstered, crucial, deep dive, delve, emphasizing, enduring, enhance, fostering, garner, gate/gated/gating (figurative; keep technical uses), highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, quietly, robust (figurative; keep technical uses), showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant
 
-**Problem:** These words appear far more frequently in post-2023 text. They often co-occur. Unlike the phrase patterns, which are tells because of how they are used, these words are tells wherever they appear. A formal word outside this list is not a tell by itself.
+**Problem:** These words appear far more frequently in post-2023 text. They often co-occur. Unlike the phrase patterns, which are tells because of how they are used, these words are tells wherever they appear, apart from the exceptions listed below. A formal word outside this list is not a tell by itself.
+
+**Exceptions and neighbors:**
+- Keep *actually* when it marks a correction or an expectation the text states: "We expected a cache hit. It was actually a miss." Delete it when it only adds emphasis.
+- Sentence openers that tell the reader how to feel: *Notably,* *Interestingly,* *Importantly,* *Significantly,* *Surprisingly,* *Undoubtedly,* *Certainly.* One in a long piece is fine; several within a few hundred words is a problem whoever wrote them. Cut the adverb and let the fact stand. A reply that opens with "Certainly!" or "Certainly, here is..." is §20 chatbot residue instead. (In one 2024 corpus these ran two to three times the human rate in GPT-4o output, but not in Llama 3, so the habit varies by model.)
+- *Honest*, *genuine*, or *faithful* attached to things that cannot be honest: "an honest shape", "flagged honestly", "genuine accuracy". Name the property you mean, such as realistic or clear, or cut the word.
+
+*Source: adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) v3.39.0 (MIT), which measured the openers on the HAP-E corpus of Reinhart et al.*
 
 **Before:**
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
@@ -218,7 +230,7 @@ Some After examples below add a detail the Before lacks, such as a named intervi
 
 **Words to watch:** serves as/stands as/functions as/operates as/marks/represents [a], boasts/features/offers/maintains [a], refers to
 
-**Problem:** LLMs substitute elaborate constructions for simple copulas. Use *is*, *are*, and *has*.
+**Problem:** LLMs substitute elaborate constructions for simple copulas. Use *is*, *are*, and *has*. Don't overcorrect: when half or more of the sentences in a passage of six or more read "X is Y", the passage turns into an encyclopedia chain. Merge some of them or give them real verbs. *(Chain threshold from [eric-tramel/slop-guard](https://github.com/eric-tramel/slop-guard), MIT.)*
 
 **Before:**
 > Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
@@ -254,7 +266,7 @@ Some After examples below add a detail the Before lacks, such as a named intervi
 
 ### 10. Rule of Three Overuse
 
-**Problem:** LLMs force ideas into groups of three to appear comprehensive.
+**Problem:** LLMs force ideas into groups of three to appear comprehensive. Keep a list of three when the source has three real items, or when the third adds something the first two do not. Cut or merge only when the third is padding or a near synonym. Never add or drop a real item to change the count. *(Keep condition adapted from [jpeggdev/humanize-writing](https://github.com/jpeggdev/humanize-writing), MIT.)*
 
 **Before:**
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
@@ -363,6 +375,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 **After:**
 > The product launches in Q3. User research showed a preference for simplicity. Next step: schedule a follow-up meeting.
+
+**Keep the warning.** When ❌ or ⚠️ marks something not to do, removing the emoji must not remove the "don't": rewrite the line to start with "Don't" or "Never", or the wrong step ends up formatted like a right one. Keep bold on danger signs and warnings too. *(Adapted from [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing), MIT, whose own first rewrite round made this mistake.)*
 
 
 ### 19. Curly Quotation Marks
@@ -486,9 +500,9 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 ### 27. Persuasive Authority Tropes
 
-**Phrases to watch:** The real question is, at its core, in reality, what really matters, fundamentally, the deeper issue, the heart of the matter
+**Phrases to watch:** The real question is, at its core, in reality, what really matters, fundamentally, the deeper issue, the heart of the matter; novelty claims such as what nobody tells you, a failure mode nobody talks about, the call most leaders won't make, while everyone else was still debating; a coined label the text never defines ("the supervision paradox")
 
-**Problem:** LLMs use these phrases to pretend they are cutting through noise to some deeper truth, when the sentence that follows usually just restates an ordinary point with extra ceremony.
+**Problem:** LLMs use these phrases to pretend they are cutting through noise to some deeper truth, when the sentence that follows usually just restates an ordinary point with extra ceremony. Novelty claims do the same by inventing a crowd that missed the point. State the claim, or define the coined term, and let the reader judge how new it is. *(Novelty claims adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), MIT.)*
 
 **Before:**
 > The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
@@ -573,7 +587,7 @@ The same habit shows up as text describing itself instead of its subject: how it
 
 **Words to watch:** X is the Y of Z, X becomes a trap, X is not a tool but a mirror, the language of, the currency of, the architecture of
 
-**Problem:** LLMs turn ordinary claims into reusable aphorisms that sound profound without adding precision. Replace the formula with the concrete claim it is gesturing at.
+**Problem:** LLMs turn ordinary claims into reusable aphorisms that sound profound without adding precision. Replace the formula with the concrete claim it is gesturing at. The short form is the slogan pair: "Simple, but powerful." or "focus, not frenzy." A sentence of six words or fewer built on a comma plus *but*, *yet*, or *not* reads like a pull quote. Rewrite it when it stands in for a tradeoff the text never explains, or when several sit close together; then write the tradeoff with its detail, or cut it. Keep one whose halves both carry information, such as the style rule "Use tabs, not spaces." *(Slogan pairs from [eric-tramel/slop-guard](https://github.com/eric-tramel/slop-guard), MIT.)*
 
 **Before:**
 > Symmetry is the language of trust. Efficiency becomes a trap when teams forget the human layer.
@@ -584,9 +598,9 @@ The same habit shows up as text describing itself instead of its subject: how it
 
 ### 33. Conversational Rhetorical Openers
 
-**Phrases to watch:** Honestly?, Look, Here's the thing, The thing is, Let's be honest, Real talk, when used as standalone hooks or fake-candid pauses before an ordinary point.
+**Phrases to watch:** Honestly?, Look, Here's the thing, The thing is, Let's be honest, Real talk, when used as standalone hooks or fake-candid pauses before an ordinary point; teaser questions that stage a reveal (The catch?, The kicker?, The best part?, The result?); scene-setting openers that argue by daydream ("Imagine a world where every deploy is instant"); frames that report the writer's attention or candor instead of the point (the line I keep coming back to, I can't stop thinking about this, I want to be upfront, to be fully transparent)
 
-**Problem:** LLMs open with a fake-candid hook to manufacture intimacy before delivering a routine claim. The tell is the theatrical pause-and-reveal: a one-word question or aside, then the "real" answer. A person being honest usually just says the thing.
+**Problem:** LLMs open with a fake-candid hook to manufacture intimacy before delivering a routine claim. The tell is the theatrical pause-and-reveal: a one-word question or aside, then the "real" answer. A person being honest usually just says the thing. Keep "imagine" when it sets up a worked example, and keep an attention or candor frame when a reason follows or it is a real disclosure of a conflict of interest. *(Teasers, openers, and frames adapted from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), MIT.)*
 
 **Before:**
 > Is it worth the price? Honestly? It depends on how often you'll use it.
@@ -600,9 +614,11 @@ The same habit shows up as text describing itself instead of its subject: how it
 ### 34. AI Tool Residue
 
 **Signs to watch (smoking gun, clear first):**
-- URL params: `utm_source=chatgpt.com`, `utm_source=openai`, `utm_source=copilot.com`, `referrer=grok.com`
-- Citation placeholders: `turn0search0`, `citeturn0news0` and similar tokens containing private-use Unicode characters
-- Chat-box residue: "Here is the cleaned-up version, feel free to copy:"
+- URL params: `utm_source=chatgpt.com`, `utm_source=openai`, `utm_source=copilot.com`, `utm_source=claude.ai`, `utm_source=perplexity.ai`, `referrer=grok.com`
+- Citation placeholders: `turn0search0`, `citeturn0news0` and similar tokens containing private-use Unicode characters; `contentReference[oaicite:0]`, `oai_citation`, `[attached_file:1]`, `grok_card`
+- Unfilled template slots: `[Your Name]`, `[Insert source]`, `2025-XX-XX`, an HTML comment such as `<!-- add citation -->`. Ask the writer for the missing value; never fill it in yourself.
+- Chat-box residue: "Here is the cleaned-up version, feel free to copy:"; self-disclosures such as "As an AI language model"
+- Leaked reasoning scaffolding: "Let me think step by step", "Here's my thought process", "To approach this systematically". Cut the scaffolding and keep the reasoning.
 
 **Problem:** These are hard evidence that the author used AI and didn't proofread before publishing. Unlike §20 (Collaborative Communication Artifacts, which is tone residue), this is a technical residue left by the tool itself - check for it before anything ships.
 
@@ -612,7 +628,7 @@ The same habit shows up as text describing itself instead of its subject: how it
 **After:**
 > See the full comparison here (https://example.com/review): the new tool clearly wins on export formats.
 
-*Source: [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) (MIT). Neither humanizer skill had this check before.*
+*Source: [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) (MIT). Neither humanizer skill had this check before. Extra tokens, template slots, and reasoning scaffolding from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) and [eric-tramel/slop-guard](https://github.com/eric-tramel/slop-guard) (both MIT).*
 
 
 ## STRUCTURE AND AUDIENCE PATTERNS
@@ -623,7 +639,7 @@ The same habit shows up as text describing itself instead of its subject: how it
 
 **Phrases to watch:** This isn't (mainly) about, I'm not saying, To be clear, Don't get me wrong, This is not to say, Some might say... but, A tempting approach would be, One might be tempted to, An obvious approach would be, You might think... but, It would be easy to just
 
-**Problem:** The text answers an objection or rejects an option that appears nowhere else, usually a leftover from an earlier draft. Remove the defense; if it holds a real claim, state the claim. Keep an objection the text attributes or answers in full, and keep an option a reader would actually weigh. Several unrelated rejections in a row are a stronger sign than one.
+**Problem:** The text answers an objection or rejects an option that appears nowhere else, usually a leftover from an earlier draft or from a correction made in the conversation. When the user said "it's not X, it's Y", the finished text says Y; it does not say "This isn't X; it's Y." The text must stand on its own without the chat behind it. Remove the defense; if it holds a real claim, state the claim. Keep an objection the text attributes or answers in full, and keep an option a reader would actually weigh. Several unrelated rejections in a row are a stronger sign than one.
 
 **Before:**
 > This isn't mainly about prompt length, and I'm not arguing that documentation doesn't matter. You could categorize the problem another way, but the issue is whether the agent can use the instruction when it acts.
@@ -697,6 +713,7 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **"Honestly" or "look" mid-sentence.** These are ordinary in casual writing. The tell is the standalone theatrical opener, not the word itself.
 - **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
+- **A single clipped contrast or stack of hyphenated modifiers.** In one 2024 corpus that paired human text with GPT-4o and Llama 3 output, clipped contrasts such as "The tool died; the data didn't" and comma stacks of hyphenated modifiers were more common in the human text, so one of them is no evidence of AI. Still edit a clipped contrast repeated as a rhythm, or a stack that buries the modifier that matters. *(Figures from conorbronsdon/avoid-ai-writing, MIT.)*
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used. <!-- Stan overlay 2026-07-11（上游同步自 blader/humanizer@1b48564）-->
 
 When in doubt, look for **clusters** of tells, not isolated ones. A single em dash means nothing; em dashes plus rule-of-three plus *vibrant tapestry* plus a "Conclusion" section is a confession. Patterns marked *weak alone* (§24 hedging, §26 hyphenation, a single §30 self-description, plus §13 passive voice and §19 curly quotes) need other tells in the same passage before you treat them as signs of AI. You may still fix one of them for clarity. People who judge by feel do little better than chance, and human writing keeps picking up AI habits, so never call a text AI-written from one weak sign.
@@ -710,7 +727,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 - **Mixed feelings and unresolved tension.** "I think this is mostly good, but it bothers me, and I can't fully explain why." LLMs default to clean takes.
 - **Dated, era-bound references.** Slang, memes, or in-jokes that map to a specific year and subculture. Models lag by a year or more.
 - **First-person editorial choices the writer can defend.** If the writer can explain *why* they made a particular cut or used a particular word, that's a strong human signal.
-- **Variety in sentence length.** Real writing alternates short and long. AI writing tends toward an even, mid-length cadence.
+- **Variety in sentence length.** Real writing alternates short and long. AI writing tends toward an even, mid-length cadence: in the same 2024 corpus, model text had an overall median coefficient of variation in sentence length near 0.4, against 0.65 for human text, and the gap pointed the same way in all six registers tested. Treat a flat rhythm across five or more sentences as a reason to look, not proof, and fix it by clarifying content.
 - **Genuine asides, parentheticals, or self-corrections.** "(I keep wanting to say 'almost' here, but it really was certain.)" Models rarely interrupt themselves like this.
 - **Edits made before November 30, 2022.** ChatGPT's public launch. Anything older than that is, with very rare exceptions, not AI-written.
 
@@ -761,7 +778,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 > The tools may help, but they still hallucinate, they can carry bias, and accountability for their mistakes is unsettled. Teams that adopt them need agreed practices for using them.
 
 **What makes the below so obviously AI generated?**
-- Two triads sit close together, and the second ("hallucinate, carry bias, accountability") is stretched into three parallel clauses to sound complete.
+- Two triads sit close together. The second ("hallucinate, carry bias, accountability") has three real items, so all three stay, but they are stretched into matching parallel clauses to sound complete.
 - The press list is §2: outlets named without saying what any of them reported.
 - "Adoption has moved from X to Y, and from A to B" still reads as a §12 false range.
 
