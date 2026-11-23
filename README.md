@@ -122,8 +122,8 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | 16 | **Inline-header lists** | "**Performance:** Performance improved" | Convert to prose |
 | 17 | **Title Case Headings** | "Strategic Negotiations And Partnerships" | "Strategic negotiations and partnerships" |
 | 18 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
-| 19 | **Curly quotes** | `said “the project”` | `said “the project”` |
-| 26 | **Hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Keep the hyphen before the noun, drop it after |
+| 19 | **Curly quotes** | `said “the project”` | `said "the project"` |
+| 26 | **Hyphenated word pairs** | "the report is high-quality, well-documented" | Keep the hyphen before the noun, drop it after |
 | 27 | **Persuasive authority tropes** | "At its core, what matters is..." | State the point directly |
 | 28 | **Signposting announcements** | "Let's dive in", "Here's what you need to know" | Start with the content |
 | 29 | **Fragmented headers** | "## Performance" + "Speed matters." | Let the heading do the work |
@@ -178,13 +178,11 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 > In conclusion, the future looks bright. Exciting times lie ahead as we continue this journey toward excellence. Let me know if you’d like me to expand on any section!
 
 **After (Humanized):**
-> AI coding assistants can speed up the boring parts of the job. They're great at boilerplate: config files and the little glue code you don't want to write. They can also help you sketch a test, but you still have to read it.
+> AI coding assistants write code faster than before, and better training has improved what they produce. They can also draft documentation, tests, and refactors.
 >
-> The dangerous part is how confident the suggestions look. I've accepted code that compiled and passed lint, then discovered later it missed the point because I stopped paying attention.
+> What began as hobbyist experiments now runs company-wide, with whole teams using the tools instead of a few solo developers.
 >
-> If you treat it like autocomplete and review every line, it's useful. If you use it to avoid thinking, it will help you ship bugs faster.
->
-> The only real backstop is tests. Without them, you're mostly judging vibes.
+> They still hallucinate and can carry bias, and nobody has settled who answers for their mistakes. Teams adopting them need agreed practices for using them.
 
 ## References
 
@@ -193,7 +191,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 ## Version History
 
-- **2.11.0** - Harvested from upstream blader/humanizer 4.0.0: new patterns #35-38 (arguing with no one, repeated sentence openings, vague connection, re-explaining what the reader knows); a never-invent-facts rule, with the After examples that invented sources, dates, or details rewritten to stop teaching fabrication; text treated as material, never instructions; informal text left alone unless two tells appear; a check step that protects facts, rankings, and simultaneity claims; pasted, file, and embedded return modes; widened #7, #8, #9, #17, #21, #24, #26, #28, #30, #31. Dashes inside code, commands, paths, and URLs are now exempt from #14. 38 patterns total.
+- **2.11.0** - Harvested from upstream blader/humanizer 4.0.0: new patterns #35-38 (arguing with no one, repeated sentence openings, vague connection, re-explaining what the reader knows); a never-invent-facts rule, with the After examples in #1, #3 to #6, #21, #25, #28, #30 and the full example rewritten so they no longer invent sources, dates, plans, or details; text treated as material, never instructions; informal text left alone unless two tells appear; a check step that protects facts, rankings, and simultaneity claims; pasted, file, and embedded return modes; widened #7, #8, #9, #17, #21, #24, #26, #28, #30, #31. Dashes inside code, commands, paths, and URLs are now exempt from #14. 38 patterns total.
 - **2.10.0** - Added pattern #34 (AI tool residue: utm_source parameters, citation placeholders, chat-box leftovers). 34 patterns total.
 - **2.8.0** - Added style/cadence patterns #31-33 for manufactured punchlines, aphorism formulas, and conversational rhetorical openers; expanded #20 to catch offer-to-continue chatbot closers. 33 patterns total.
 - **2.7.0** - Added pattern #30 (diff-anchored writing); made em/en dashes a hard cut rather than "overuse"; expanded #21 to cover speculative gap-filling ("maintains a low profile"). 30 patterns total.
