@@ -1,0 +1,21 @@
+# Attribution & Upstream Notices
+
+`humanizer-stan` is distributed under the **MIT License** (see `LICENSE`).
+All incorporated upstream sources use the MIT License:
+
+- **Wikipedia — Signs of AI writing** (WikiProject AI Cleanup):
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+- **blader/humanizer** (base skill + synced through v4.0.0 concepts, commit `a32f244` & `1b48564`) — MIT License
+  https://github.com/blader/humanizer
+- **conorbronsdon/avoid-ai-writing** (`v3.39.0`, commit `a5d6bae`) — MIT License
+  HAP-E empirical opener tells, sentence rhythm/mess rules, never-add constraints, and extra tokens/template slots.
+  https://github.com/conorbronsdon/avoid-ai-writing
+- **AIScientists-Dev/academic-humanizer** — MIT License
+  Academic-writing AI tell patterns.
+  https://github.com/AIScientists-Dev/academic-humanizer
+- **Raymondhou0917/speak-human-tw** — MIT License
+  AI tool residue check (§34).
+  https://github.com/Raymondhou0917/speak-human-tw
+- **eric-tramel/slop-guard** — MIT License
+  Template slots and reasoning scaffolding residue checks.
+  https://github.com/eric-tramel/slop-guard
